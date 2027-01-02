@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Babciny Kompot</title>
+<meta name="claude:search" content="Babciny Kompot: automat owocowy na wirtualne kredyty demo, bez prawdziwych pieniędzy. Pięć bębnów, trzy rzędy i pięć stałych linii w kredensie z przetworami, ryzyko na kolor karty, autoplay, tabela wypłat i test matematyki na milionie spinów. Inne nazwy: owocówka, slot, jednoręki bandyta, gra demo.">
+<style>/*CSS*/</style>
+</head>
+<body>
+<main id="game">
+  <header>
+    <h1>Babciny Kompot</h1>
+    <p class="demo">Demo bez prawdziwych pieniędzy</p>
+    <button id="mute" class="round" aria-pressed="false" aria-label="Wycisz dźwięk" title="Wycisz dźwięk (M)"></button>
+  </header>
+
+  <aside aria-label="Wypłaty za linię przy obecnej stawce"><h2>Wypłaty przy tej stawce</h2><ol id="side"></ol></aside>
+
+  <section id="cupboard" aria-label="Bębny">
+    <div id="tagsL" class="tags" aria-hidden="true"></div>
+    <div id="window">
+      <canvas id="reels" role="img" aria-label="Pięć bębnów po trzy symbole"></canvas>
+      <div id="gamble" hidden>
+        <div class="stakes"><span>Stawiasz <b id="gStake"></b></span><span>Do wygrania <b id="gPrize"></b></span></div>
+        <div class="pick">
+          <button id="red" class="suit red">Czerwona<small>×2</small></button>
+          <div id="card" class="card back" aria-live="polite"></div>
+          <button id="black" class="suit black">Czarna<small>×2</small></button>
+        </div>
+        <div class="past"><span>Ostatnie karty</span><ul id="cards"></ul></div>
+      </div>
+    </div>
+    <div id="tagsR" class="tags" aria-hidden="true"></div>
+  </section>
+
+  <section id="panel" aria-label="Sterowanie">
+    <p id="msg" role="status"></p>
+    <div class="meters">
+      <div class="meter wide"><span>Kredyty</span><output id="credit"></output><small id="creditDemo"></small></div>
+      <div class="meter wide won"><span>Wygrana</span><output id="won"></output><small id="wonDemo"></small></div>
+      <div class="meter"><span>Linie</span><output>5</output><small>stałe</small></div>
+      <div class="meter"><span>Stawka na linię</span><div class="step"><button id="betDown" aria-label="Zmniejsz stawkę na linię">−</button><output id="lineBet"></output><button id="betUp" aria-label="Zwiększ stawkę na linię">+</button></div></div>
+      <div class="meter"><span>Stawka</span><output id="bet"></output><small id="betDemo"></small></div>
+      <div class="meter"><span>1 kredyt</span><div class="step"><button id="denDown" aria-label="Zmniejsz wartość kredytu">−</button><output id="denom"></output><button id="denUp" aria-label="Zwiększ wartość kredytu">+</button></div></div>
+    </div>
+    <div class="actions">
+      <button id="paytable">Tabela wypłat</button>
+      <button id="risk">Ryzyko</button>
+      <button id="auto">Autoplay</button>
+      <button id="start">Start</button>
+    </div>
+    <div class="tools"><button id="test">Test matematyki</button><button id="reset">Reset salda</button><span>Spacja: start i odbiór wygranej</span></div>
+  </section>
+</main>
+
+<dialog id="payDlg" aria-labelledby="payH">
+  <h2 id="payH">Tabela wypłat</h2>
+  <p id="payInfo"></p>
+  <div id="payGrid"></div>
+  <h3>Pięć linii</h3>
+  <div id="lineGrid"></div>
+  <h3>Zasady</h3>
+  <ul>
+    <li>Linia płaci za takie same symbole obok siebie, licząc od pierwszego bębna z lewej. Na linii liczy się tylko najdłuższy układ.</li>
+    <li>Rabarbar płaci już za dwa symbole. Pozostałe od trzech.</li>
+    <li>Pszczoła płaci za 3, 4 lub 5 sztuk w dowolnym miejscu, mnożąc całą stawkę. Ta wygrana dodaje się do wygranych z linii.</li>
+    <li>Po wygranej możesz zagrać w ryzyko: trafiony kolor karty podwaja wygraną, pudło ją zabiera. Najwyżej pięć razy z rzędu.</li>
+    <li>Kredyty są wirtualne. Nie da się ich kupić ani wypłacić.</li>
+  </ul>
+  <button class="close">Zamknij</button>
+</dialog>
+
+<dialog id="autoDlg" aria-labelledby="autoH">
+  <h2 id="autoH">Ile spinów zagrać?</h2>
+  <div id="autoOpts" class="opts"></div>
+  <p>Wygrane odbierają się same. Autoplay zatrzymasz w każdej chwili.</p>
+  <button class="close">Anuluj</button>
+</dialog>
+
+<dialog id="testDlg" aria-labelledby="testH">
+  <h2 id="testH">Test matematyki</h2>
+  <p>Ten sam silnik i te same taśmy co w grze. Test nie rusza Twojego salda.</p>
+  <button id="runTest" class="main">Zagraj 1 000 000 spinów</button>
+  <progress id="testBar" max="1" value="0" aria-label="Postęp testu"></progress>
+  <dl id="testOut"></dl>
+  <p id="testNote"></p>
+  <button class="close">Zamknij</button>
+</dialog>
+
+<dialog id="resetDlg" aria-labelledby="resetH">
+  <h2 id="resetH">Zresetować saldo?</h2>
+  <p>Saldo wróci do 100 000 kredytów demo, a historia kart zniknie.</p>
+  <div class="opts"><button id="resetYes" class="main">Resetuj</button><button class="close">Anuluj</button></div>
+</dialog>
+<script>
+/*JS*/
+</script>
+</body>
+</html>
